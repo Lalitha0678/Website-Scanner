@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nmap Automation Tool</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+<body>
+<div class="container">
+    <h2>⚙️Nmap Automation Tool</h2>
+    <p class="subtitle">💻Ping Scan & OS Detection</p>
+      <form method="POST" action="/">
+        <label for="target">📌Target IP / Domain</label>
+        <input 
+            type="text" 
+            id="target" 
+            name="target" 
+            placeholder="e.g., 192.168.1.1 or example.com" 
+            required
+        >
+         <div class="options">
+            <label>
+                <input type="checkbox" name="scan_type" value="ping" checked>
+                ➡️Ping Scan
+            </label>
+
+            <label>
+                <input type="checkbox" name="scan_type" value="os">
+                ➡️OS Detection
+            </label>
+        </div>
+
+        <button type="submit">Start Scan</button>
+    </form>
+
+    {% if result %}
+        <div class="result-box">
+            <h3>Scan Result</h3>
+            <pre>{{ result }}</pre>
+        </div>
+    {% endif %}
+</div>
+    {% if result %}
+        <h3>ScanOutput</h3>
+        <pre>{{ result }}</pre>
+
+        <a href="/report" target="_blank">
+            <button>Generate Report</button>
+        </a>
+    {% endif %}
+</body>
+</html>
